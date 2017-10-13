@@ -77,7 +77,7 @@ $(document).ready(function() {
    if (viewportWidth >= 769 ) {
       ccpaHeader.append(dataUpdateText);
    } else {
-     ccpaMobileTitlePage.append(dataUpdateText); // below breakpoint    
+     ccpaMobileTitlePage.prepend(dataUpdateText); // below breakpoint    
    }
 });
 
