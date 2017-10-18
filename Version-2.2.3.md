@@ -29,7 +29,7 @@ Within the _**app/**_ directory, there is a **jquery.shortlist-legend.css** styl
 
 The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  The code is placed within the `topic.subscribe("tpl-ready", function(){});` function.  The code uses JQuery and shows or hides the `<div id="customLegend">` element whenever the `<div id="customLegendBtn">` is clicked, using the **toggle()** method.
 
-I have also controlled when the legend button appears, due to differences in how the app loads above and below the breakpoint. If the viewport width is greater than 767, the legend button is shown.  Else, it is shown once the `#mobileThemeList .mobileTitleThemes` element is clicked.  Below is the code.
+I have also controlled when the legend button appears, due to differences in how the app loads above and below the breakpoint. If the viewport width is greater than 768, the legend button is shown.  Else, it is shown once the `#mobileThemeList .mobileTitleThemes` element is clicked.  Below is the code.
 
 ```javascript
 // Viewport Width
