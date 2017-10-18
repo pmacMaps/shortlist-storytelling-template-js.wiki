@@ -10,4 +10,4 @@ Below is a listing of the customizations I have made:
 
 [Customizations for Ver 2.2.3](https://github.com/pmacMaps/shortlist-storytelling-template-js/wiki/Version-2.2.3)
 
-[Customizations for Ver 1.4.9 (coming soon)](https://github.com/pmacMaps/shortlist-storytelling-template-js/wiki/Version-1.4.9)
+[Customizations for Ver 1.4.9](https://github.com/pmacMaps/shortlist-storytelling-template-js/wiki/Version-1.4.9)
