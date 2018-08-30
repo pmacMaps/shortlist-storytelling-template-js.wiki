@@ -1,4 +1,4 @@
-Below is documentation for the customizations I have made for version 2.2.3 of the Shortlist Story Map application.
+Below is documentation for the customizations I have made for version 2.x of the Shortlist Story Map application.
 
 ## Toggable Legend
 
