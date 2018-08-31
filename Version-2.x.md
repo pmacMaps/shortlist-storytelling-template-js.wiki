@@ -27,66 +27,70 @@ You will place the following code within the main area of the `define(["dojo/top
 // use esri request module to fetch map service legend info
 // https://developers.arcgis.com/javascript/3/jsapi/esri.request-amd.html
 require(["esri/request"], function(esriRequest) {
-         // function to get legend info in json format
-         function requestLegendJson(url) {
+   
+   // function to get legend info in json format
+   function requestLegendJson(url) {
              
-             // request object
-             const requestHandle = esriRequest({
-                 url: url,
-                 content: {f: "json"},
-                 handleAs: 'json',
-                 callbackParamName: 'callback'
-             });           
+   // request object
+   const requestHandle = esriRequest({
+      url: url,
+      content: {f: "json"},
+      handleAs: 'json',
+      callbackParamName: 'callback'
+   });           
                 
-            // make request
-            requestHandle.then(
-                 function(response) {
-                     // legend container element
-                     const legendElement = $('#customLegend');                     
-                     // layers in response                        
-                     const layers = response.layers;
-                     // loop through each item in layers                    
-                     for (let item of layers) {                  
-                           // default layer name
-                           let layerName = item.layerName;
-                           // loop through legend properties
-                           for (let element of item.legend) {
-                               // open legend list element
-                               let legendContent = "<ul>";                      
-                               // if the label element is empty, we'll use item.layerName as the name of the legend element                        // if it is not, we'll use the label property of the legeng as the name for the legend element
-                               // you may need to update the conditional statement to work.
-                               if (element.label === " " || element.label === "") {
-                                   legendContent += `<li>${layerName}</li>`;
-                              } else {
-                                   legendContent += `<li>${element.label}</li>`;     
-                                 }
-                               // create image element
-                               legendContent += `<li><img height=${element.height} width=${element.width} src="data:${element.contentType};base64,${element.imageData}" alt="legend icon representing ${layerName}" /></li>`;                              
-                              // close list element
-                              legendContent += "</ul>";
-                              // append legend item to legend
-                              legendElement.append(legendContent);              
-                           }  // end for element of item.legend                                             
-                   } // end for item of layers                           
-                 }, // end function(response)
-                 function(error) {
-                     console.warn(`Error creating legend element for url ${url}`);
-                     console.warn("Error: ", error.message);
-                     // feel free to update error reporting code
-                 });
-         } // end requestLegendJson(url)
+   // make request
+   requestHandle.then(
+      function(response) {
+         // legend container element
+         const legendElement = $('#customLegend');                     
+         
+         // layers in response                        
+         const layers = response.layers;
+         
+        // loop through each item in layers                    
+        for (let item of layers) {                  
+           // default layer name
+           let layerName = item.layerName;
+           // loop through legend properties
+           for (let element of item.legend) {
+              // open legend list element
+              let legendContent = "<ul>";                      
+              // if the label element is empty, we'll use item.layerName as the name of the legend element                        
+              // if it is not, we'll use the label property of the legeng as the name for the legend element
+              // you may need to update the conditional statement to work.
+              if (element.label === " " || element.label === "") {
+                 legendContent += `<li>${layerName}</li>`;
+              } else {
+                 legendContent += `<li>${element.label}</li>`;     
+              }
+              // create image element
+              legendContent += `<li><img height=${element.height} width=${element.width} src="data:${element.contentType};base64,${element.imageData}" alt="legend icon representing ${layerName}" /></li>`;                              
+              // close list element
+              legendContent += "</ul>";
+              // append legend item to legend
+              legendElement.append(legendContent);              
+           }  // end for element of item.legend                                             
+        } // end for item of layers                           
+     }, // end function(response)
+     function(error) {
+        console.warn(`Error creating legend element for url ${url}`);
+        console.warn("Error: ", error.message);
+        // feel free to update error reporting code
+    });
+   } // end requestLegendJson(url)
             
-         // Map Service Legend Urls
-         // create variables for the map service legend urls you want to use to construct the legend
-         const someMapServiceLegendUrl = 'https://[some_domain]/arcgis/rest/services/[some_service]/MapServer/legend';
-         const householdMedianIncomeLegendUrl = 'http://server.arcgisonline.com/arcgis/rest/services/Demographics/USA_Median_Household_Income/MapServer/legend';
-         // fake url to see how error function is called
-         const fakeLegendUrl = 'http://server.arcgisonline.com/arcgis/rest/services/Demographics/Living Index/MapServer/legend';
+   // Map Service Legend Urls
+   // create variables for the map service legend urls you want to use to construct the legend
+   const someMapServiceLegendUrl = 'https://[some_domain]/arcgis/rest/services/[some_service]/MapServer/legend';
+   const householdMedianIncomeLegendUrl = 'http://server.arcgisonline.com/arcgis/rest/services/Demographics/USA_Median_Household_Income/MapServer/legend';
+   // fake url to see how error function is called
+   const fakeLegendUrl = 'http://server.arcgisonline.com/arcgis/rest/services/Demographics/Living Index/MapServer/legend';
                         
-         // call functions to get legend JSON and construct legend elements       
-         requestLegendJson(someMapServiceLegendUrl);
-         requestLegendJson(householdMedianIncomeLegendUrl);  
-         requestLegendJson(fakeLegendUrl);
+    // call functions to get legend JSON and construct legend elements       
+    requestLegendJson(someMapServiceLegendUrl);
+    requestLegendJson(householdMedianIncomeLegendUrl);  
+    requestLegendJson(fakeLegendUrl);
 }); // end require(["esri/request"], function(esriRequest) {})
         
 // Custom Legend Button
@@ -129,28 +133,28 @@ The JavaScript logic for the legend is located in the **custom-script.js** file 
 
 ```javascript
 // Last Data Update Text
-var lastDataUpdateDate = '4-19-2017' // update text to last data update date
+const lastDataUpdateDate = '8-30-2018' // update text to last data update date
 // Element that will contain the last data update text
-var dataUpdateText = '<span id="dataUpdate">Data Last Updated: ' + lastDataUpdateDate + '</span>';
+const dataUpdateText = `<span id="dataUpdate">Data Last Updated: ${lastDataUpdateDate}</span>`;
 // Mobile title page element
-var ccpaMobileTitlePage = $('#mobileIntro');
+const ccpaMobileTitlePage = $('#mobileIntro');
 // Header Element
-var ccpaHeader = $('#header');
-
+const ccpaHeader = $('#header');
+      
 // Append last data update text to appropriate element based upon viewport size
-$(document).ready(function() {
+$(document).ready(function() {   
    // above breakpoint
-   if (viewportWidth >= 769 ) {
+   if ($(window).width() > 768 ) {
       ccpaHeader.append(dataUpdateText);
-   } else {
-     ccpaMobileTitlePage.prepend(dataUpdateText); // below breakpoint    
-   }
+    } else {
+      ccpaMobileTitlePage.prepend(dataUpdateText); // below breakpoint    
+    }
 });
 
 // place last data update text on header if screen size changes to above breakpoint    
 $(window).resize(function() {
-   if (viewportWidth >= 769) {
+   if ($(window).width() > 768) {
       ccpaHeader.append(dataUpdateText);
    }
-});    
+});        
 ```
