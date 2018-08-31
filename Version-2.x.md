@@ -19,7 +19,7 @@ Start by adding the following `html` code as child elements within the `<div id=
 
 Within the _**app/**_ directory, there is a **jquery.shortlist-legend.css** stylesheet containing the CSS rules for the legend.  You can add this stylesheet within the `<head>` of **index.html**, or add the rules to your custom stylesheet for the app.  
 
-The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  We will be using the `**esri/request**` module of the Esri JS API to make a request to the legend properties of the map service.  Our function will get the response in the `json` format, loop through the response, and create our legend.  You will call the function for each map service you want included in the legend.  
+The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  We will be using the `esri/request` module of the Esri JS API to make a request to the legend properties of the map service.  Our function will get the response in the `json` format, loop through the response, and create our legend.  You will call the function for each map service you want included in the legend.  
 
 You will place the following code within the main area of the `define(["dojo/topic"], function(topic) {` part of the script, within the area with the note "Custom Javascript to be executed while the application is initializing goes here":
 
@@ -157,4 +157,21 @@ $(window).resize(function() {
       ccpaHeader.append(dataUpdateText);
    }
 });        
+```
+
+***
+## More Tabs Text
+
+When there are more tabs in the app then there is space for on the screen, there is a tab with an icon that is supposed to represent the presence of more tabs. In my opinion, it would be better to explicitly state there are more tabs.  This last customization adds the text "More Tabs" to that final tab.
+
+The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  The code is placed within the `topic.subscribe("tpl-ready", function(){});` function.  Below is the code:   
+
+```javascript
+// element that contains addtional tabs
+const moreTabsAnchorElement = $('a.dropdown-toggle');
+
+// add "More Tabs" text to tab element
+// this is a personal preference. I think it is nice to let people
+// know that this element contains additional tabs
+moreTabsAnchorElement.append('<span>More Tabs</span>');  
 ```
