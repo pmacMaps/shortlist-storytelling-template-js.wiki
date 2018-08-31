@@ -2,7 +2,9 @@ Below is documentation for the customizations I have made for version 2.x of the
 
 ## Toggable Legend
 
-The toggable legend consists of a container for the legend elements and a button to show/hide the legend.  The legend consists of a series on unordered lists with the name of the legend item and an image.  I have placed the code below as the first children of the `<div id="map">` element around line **138** of the **index.html** file.
+The toggable legend consists of a container for the legend elements and a button to show/hide the legend.  The legend consists of a series on unordered lists with the name of the legend item and an image.  The name and image for each legend element are constructed by getting data from the legend properties of an Esri [Map Service](https://developers.arcgis.com/rest/services-reference/map-service.htm).
+
+Start by adding the following `html` code as child elements within the `<div id="map">` element in **index.html** file.
 
 ```html
 <!-- Custom Legend -->
@@ -11,45 +13,109 @@ The toggable legend consists of a container for the legend elements and a button
    <h3>Legend</h3>
 </div>
 <!-- Legend Container -->
-<div id="customLegend">
-   <ul>
-      <li><!-- [Name of Layer]--></li>
-      <li><img src="" alt="" /><!-- Graphic representing layer --></li>
-   </ul>
-   <ul>
-      <li><!-- [Name of Layer]--></li>
-      <li><img src="" alt="" /><!-- Graphic representing layer --></li>
-   </ul>
-   <!-- Use one unordered list per layer -->					
-</div>
+<div id="customLegend"></div>
 <!-- end Custom Legend -->
 ```
 
 Within the _**app/**_ directory, there is a **jquery.shortlist-legend.css** stylesheet containing the CSS rules for the legend.  You can add this stylesheet within the `<head>` of **index.html**, or add the rules to your custom stylesheet for the app.  
 
-The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  The code is placed within the `topic.subscribe("tpl-ready", function(){});` function.  The code uses JQuery and shows or hides the `<div id="customLegend">` element whenever the `<div id="customLegendBtn">` is clicked, using the **toggle()** method.
+The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  We will be using the `**esri/request**` module of the Esri JS API to make a request to the legend properties of the map service.  Our function will get the response in the `json` format, loop through the response, and create our legend.  You will call the function for each map service you want included in the legend.  
 
-I have also controlled when the legend button appears, due to differences in how the app loads above and below the breakpoint. If the viewport width is greater than 768, the legend button is shown.  Else, it is shown once the `#mobileThemeList .mobileTitleThemes` element is clicked.  Below is the code.
+You will place the following code within the main area of the `define(["dojo/topic"], function(topic) {` part of the script, within the area with the note "Custom Javascript to be executed while the application is initializing goes here":
+
+```javascript
+// use esri request module to fetch map service legend info
+// https://developers.arcgis.com/javascript/3/jsapi/esri.request-amd.html
+require(["esri/request"], function(esriRequest) {
+         // function to get legend info in json format
+         function requestLegendJson(url) {
+             
+             // request object
+             const requestHandle = esriRequest({
+                 url: url,
+                 content: {f: "json"},
+                 handleAs: 'json',
+                 callbackParamName: 'callback'
+             });           
+                
+            // make request
+            requestHandle.then(
+                 function(response) {
+                     // legend container element
+                     const legendElement = $('#customLegend');                     
+                     // layers in response                        
+                     const layers = response.layers;
+                     // loop through each item in layers                    
+                     for (let item of layers) {                  
+                           // default layer name
+                           let layerName = item.layerName;
+                           // loop through legend properties
+                           for (let element of item.legend) {
+                               // open legend list element
+                               let legendContent = "<ul>";                      
+                               // if the label element is empty, we'll use item.layerName as the name of the legend element                        // if it is not, we'll use the label property of the legeng as the name for the legend element
+                               // you may need to update the conditional statement to work.
+                               if (element.label === " " || element.label === "") {
+                                   legendContent += `<li>${layerName}</li>`;
+                              } else {
+                                   legendContent += `<li>${element.label}</li>`;     
+                                 }
+                               // create image element
+                               legendContent += `<li><img height=${element.height} width=${element.width} src="data:${element.contentType};base64,${element.imageData}" alt="legend icon representing ${layerName}" /></li>`;                              
+                              // close list element
+                              legendContent += "</ul>";
+                              // append legend item to legend
+                              legendElement.append(legendContent);              
+                           }  // end for element of item.legend                                             
+                   } // end for item of layers                           
+                 }, // end function(response)
+                 function(error) {
+                     console.warn(`Error creating legend element for url ${url}`);
+                     console.warn("Error: ", error.message);
+                     // feel free to update error reporting code
+                 });
+         } // end requestLegendJson(url)
+            
+         // Map Service Legend Urls
+         // create variables for the map service legend urls you want to use to construct the legend
+         const someMapServiceLegendUrl = 'https://[some_domain]/arcgis/rest/services/[some_service]/MapServer/legend';
+         const householdMedianIncomeLegendUrl = 'http://server.arcgisonline.com/arcgis/rest/services/Demographics/USA_Median_Household_Income/MapServer/legend';
+         // fake url to see how error function is called
+         const fakeLegendUrl = 'http://server.arcgisonline.com/arcgis/rest/services/Demographics/Living Index/MapServer/legend';
+                        
+         // call functions to get legend JSON and construct legend elements       
+         requestLegendJson(someMapServiceLegendUrl);
+         requestLegendJson(householdMedianIncomeLegendUrl);  
+         requestLegendJson(fakeLegendUrl);
+}); // end require(["esri/request"], function(esriRequest) {})
+        
+// Custom Legend Button
+// create this element in the index.html underneath <div id="map>
+const customLegendBtn = $('#customLegendBtn');       
+        
+// Custom Legend - add display/hide functionality to Legend button
+// create <div id="customLegend> element in the index.html underneath <div id="map>
+customLegendBtn.click(function() {            
+   $('#customLegend').toggle();
+});
+```
+  
+We also need to control when the toggable legend button appears.  We'll use a conditional test based upon the viewport width and the desktop/mobile breakpoint for the app.  The following code is placed within the `topic.subscribe("tpl-ready", function(){});` function. 
 
 ```javascript
 // Viewport Width
-var viewportWidth = $(window).width();
-// Custom Legend
-var customLegendBtn = $('#customLegendBtn');
+const viewportWidth = $(window).width();
+// Custom Legend Button
+const customLegendBtn = $('#customLegendBtn');
 
 // Custom Legend - If screen width is above breakpoint, display legend button
 if (viewportWidth > 768) {
    customLegendBtn.show();
 } else {
-   $('#mobileThemeList .mobileTitleThemes').click(function() {
+   $('#mobileThemeList li.mobileTitleThemes').click(function() {
       customLegendBtn.show(); // show legend button once map is visible below breakpoint
    });
-}        
-        
-// Custom Legend - add display/hide functionality to Legend button
-customLegendBtn.click(function () {
-   $('#customLegend').toggle(); // hide/show legend when legend button clicked
-}); 
+}
 ```
 
 ***
