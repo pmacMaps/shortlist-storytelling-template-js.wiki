@@ -17,7 +17,7 @@ Start by adding the following `html` code as child elements within the `<div id=
 <!-- end Custom Legend -->
 ```
 
-Within the _**app/**_ directory, there is a **jquery.shortlist-legend.css** stylesheet containing the CSS rules for the legend.  You can add this stylesheet within the `<head>` of **index.html**, or add the rules to your custom stylesheet for the app.  
+Within the _**app/**_ directory, there is a **jquery.shortlist-legend.css** stylesheet containing the CSS rules for the legend.  You can load this stylesheet by calling the `loadCSS()` function around line 105 of the **main-config.js** file located in the **app** directory.  You want to call `loadCSS` after the other stylesheets are loaded, but before the `loadJS()` functions are called.   
 
 The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  We will be using the `esri/request` module of the Esri JS API to make a request to the legend properties of the map service.  Our function will get the response in the `json` format, loop through the response, and create our legend.  You will call the function for each map service you want included in the legend.  
 
