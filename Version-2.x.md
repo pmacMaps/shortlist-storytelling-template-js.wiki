@@ -21,7 +21,7 @@ Within the _**app/**_ directory, there is a **jquery.shortlist-legend.css** styl
 
 The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  We will be using the `esri/request` module of the Esri JS API to make a request to the legend properties of the map service.  Our function will get the response in the `json` format, loop through the response, and create our legend.  You will call the function for each map service you want included in the legend.  
 
-You will place the following code within the main area of the `define(["dojo/topic"], function(topic) {` part of the script, within the area with the note "Custom Javascript to be executed while the application is initializing goes here":
+You will place the code below within the main area of the `define(["dojo/topic"], function(topic) {` part of the script, within the area with the note "Custom Javascript to be executed while the application is initializing goes here". This code is not yet compatible with Internet Explorer 11, as that web browser does not fully support ES6.  I have IE 11 compatible code in a separate [custom-scripts.js](https://github.com/pmacMaps/shortlist-storytelling-template-js/blob/master/app/custom-scripts-ie-11.js#L7) file.
 
 ```javascript
 // use esri request module to fetch map service legend info
@@ -129,7 +129,7 @@ The last data update text provides a place within the header area of the app to 
 
 Within the _**app/**_ directory, there is a **data-update.css** stylesheet containing the CSS rules for this text.  You can add this stylesheet within the `<head>` of **index.html**, or add the rules to your custom stylesheet for the app. 
 
-The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  The code is placed within the `topic.subscribe("tpl-ready", function(){});` function.  The code creates a `<span id="datUpdate>` element, and appends the element within the `#header` or `#mobileTitlePage` element, based upon the viewport on page load.  Below is the code:
+The JavaScript logic for the legend is located in the **custom-script.js** file within the _**app/**_ directory.  The code is placed within the `topic.subscribe("tpl-ready", function(){});` function.  The code creates a `<span id="datUpdate>` element, and appends the element within the `#header` or `#mobileTitlePage` element, based upon the viewport on page load.  This code is not yet compatible with Internet Explorer 11, as that web browser does not fully support ES6.  I have IE 11 compatible code in a separate [custom-scripts.js](https://github.com/pmacMaps/shortlist-storytelling-template-js/blob/master/app/custom-scripts-ie-11.js#L110) file.  Below is the code:
 
 ```javascript
 // Last Data Update Text
